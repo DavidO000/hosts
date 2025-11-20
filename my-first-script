@@ -1,30 +1,9 @@
 #!/bin/bash
 
-filename=""
-command=""
-
-while [ "$#" -gt "0" ]; do
-    case "$1" in
-        -file)
-            shift
-            filename=$1
-            ;;
-        -exec)
-            shift
-            command=$1
-            ;;
-        *)
-            echo "$1 is invalid parameter"
-            exit 0
-            ;;
-    esac
-    shift
-done
-
-for i in *; do
-    if [ "$i" == "$filename" ]; then
-        exec $command $filename
+for i in ${1-}*; do
+    if [ -f "$i" ]; then
+        echo "$i este fisier"
     else
-        echo -n ""
+        echo "$i este director" 
     fi
 done
